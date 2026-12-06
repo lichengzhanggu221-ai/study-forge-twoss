@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f5ff">
+  <title>Study Forge — 学習を、もっと自分らしく。</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home" data-goto="home"><span class="brand-mark">S</span> study forge</a>
+    <nav aria-label="メインナビゲーション">
+      <button class="nav active" data-page="home">ホーム</button>
+      <button class="nav" data-page="create">問題を作成</button>
+      <button class="nav" data-page="library">問題集</button>
+    </nav>
+    <span id="today" class="today"></span>
+  </header>
+  <main class="shell">
+    <div class="page-heading"><p class="eyebrow">YOUR PERSONAL STUDY SPACE</p><h1 id="pageTitle">おかえりなさい。</h1></div>
+    <section id="homePage" class="page">
+      <p id="todayGreeting" class="muted">今日も少しずつ、学びを積み重ねましょう。</p>
+      <div class="stats">
+        <article><span>問題集</span><strong id="deckCount">0</strong></article>
+        <article><span>問題数</span><strong id="questionCount">0</strong></article>
+        <article><span>覚えた問題</span><strong id="masteredCount">0</strong></article>
+        <article><span>習得率</span><strong id="accuracy">—</strong></article>
+      </div>
+      <div class="section-heading"><h2>最近の問題集</h2><button class="text-button" data-goto="library">すべて見る →</button></div>
+      <div id="recentDecks" class="deck-grid"></div>
+      <button class="button button-primary" data-goto="create">＋ 問題を作成する</button>
+    </section>
+    <section id="createPage" class="page" hidden>
+      <p class="muted">写真からAIで問題を作るか、自分で問題と答えを登録できます。</p>
+      <div class="create-grid">
+        <section class="panel">
+          <h2>写真からAIで作成</h2>
+          <label id="dropzone" class="dropzone" for="imageInput"><span class="upload-icon">↑</span><b>教材の写真を選択</b><span>クリックまたはドラッグ＆ドロップ（10MBまで）</span><img id="preview" alt="選択した教材のプレビュー" hidden></label>
+          <input id="imageInput" type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+          <div class="form-row"><label>問題数<select id="count"><option>5</option><option>10</option><option>15</option><option>20</option></select></label><label>難易度<select id="level"><option>標準</option><option>やさしい</option><option>難しい</option></select></label></div>
+          <label>テーマ（任意）<input id="topic" placeholder="例：植物の光合成"></label>
+          <button id="generate" class="button button-primary full">✦ AIで問題を生成する</button><p id="generateStatus" class="status" role="status"></p>
+        </section>
+        <section class="panel">
+          <h2>問題を手入力</h2>
+          <label>問題集の名前<input id="manualDeckName" placeholder="例：生物 基礎"></label>
+          <div id="manualItems"></div>
+          <button id="addManualItem" class="button button-quiet">＋ 問題を追加</button>
+          <button id="saveManualDeck" class="button button-primary full">問題集を保存</button><p id="manualStatus" class="status" role="status"></p>
+        </section>
+      </div>
+    </section>
+    <section id="libraryPage" class="page" hidden><div id="allDecks" class="deck-grid"></div></section>
+    <section id="studyPage" class="page" hidden>
+      <div class="study-meta"><span id="studyDeckName"></span><span id="studyProgress"></span></div>
+      <div class="progress"><span id="progressBar"></span></div>
+      <article class="study-card"><p class="eyebrow">QUESTION</p><h2 id="cardQuestion"></h2><div id="answerArea" hidden><hr><p id="cardAnswer" class="answer"></p><p id="cardExplanation" class="muted"></p></div><div id="redSheetCover" class="red-cover" hidden></div></article>
+      <div class="study-actions"><button id="showAnswer" class="button button-primary">答えを見る</button><button id="toggleRedSheet" class="button button-quiet" hidden>▰ 赤シートをかける</button></div>
+      <div id="gradeArea" class="study-actions" hidden><button class="button button-danger" data-grade="unknown">まだ覚えていない</button><button class="button button-primary" data-grade="known">覚えた</button></div>
+      <div class="study-actions"><button id="prevCard" class="button button-quiet">← 前へ</button><button id="nextCard" class="button button-quiet">次へ →</button></div>
+    </section>
+  </main>
+  <div id="modal" class="modal" hidden><section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="reviewTitle"><button id="closeModal" class="modal-close" aria-label="閉じる">×</button><p class="eyebrow">REVIEW YOUR QUESTIONS</p><h2 id="reviewTitle">問題を確認</h2><label>問題集の名前<input id="deckName" placeholder="新しい問題集"></label><div id="reviewList"></div><button id="saveDeck" class="button button-primary full">問題集を保存する</button></section></div>
+  <script src="/app.js" defer></script>
+</body>
+</html>
